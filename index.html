@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>长安里咖啡 - 一杯咖啡，带走长安</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header>
+        <div class="container nav-wrap">
+            <div class="logo">☕ 长安里咖啡</div>
+            <ul class="nav-list">
+                <li><a href="index.html" class="active">首页</a></li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="menu.html">菜单</a></li>
+                <li><a href="activity.html">活动</a></li>
+                <li><a href="cultural.html">文创周边</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+                <li class="cart-icon">
+                    🛒 <span class="cart-badge">0</span>
+                </li>
+            </ul>
+            <div class="hamburger">☰</div>
+        </div>
+    </header>
+
+    <!-- 轮播Banner -->
+    <section class="banner">
+        <!-- 第1张：西安城墙 -->
+        <div class="banner-slide active">
+            <img src="images/xian1.jpg" alt="西安城墙" loading="eager" decoding="async">
+            <div class="banner-mask"></div>
+            <div class="banner-text">
+                <h2>一杯咖啡，带走长安</h2>
+                <p>扎根西安的本土精品咖啡品牌</p>
+                <a href="about.html" class="btn">了解品牌</a>
+            </div>
+        </div>
+        <!-- 第2张：门店门头 -->
+        <div class="banner-slide">
+            <img src="images/store_front2.jpg" alt="门店环境" loading="lazy" decoding="async">
+            <div class="banner-mask"></div>
+            <div class="banner-text">
+                <h2>三间门店，遍布长安</h2>
+                <p>钟楼 · 大雁塔 · 大学城</p>
+                <a href="contact.html" class="btn">查看门店</a>
+            </div>
+        </div>
+        <!-- 第3张：咖啡甜点 -->
+        <div class="banner-slide">
+            <img src="images/latte2.jpg" alt="精品咖啡" loading="lazy" decoding="async">
+            <div class="banner-mask"></div>
+            <div class="banner-text">
+                <h2>精品咖啡 · 创意特调</h2>
+                <p>每一杯都是长安的味道</p>
+                <a href="menu.html" class="btn">查看菜单</a>
+            </div>
+        </div>
+
+        <button class="banner-btn banner-prev">‹</button>
+        <button class="banner-btn banner-next">›</button>
+        <div class="banner-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- 快捷入口 -->
+        <div class="quick-entry">
+            <div class="entry-item">
+                <div class="entry-icon">🎫</div>
+                <h4>会员权益</h4>
+            </div>
+            <div class="entry-item">
+                <div class="entry-icon">🎁</div>
+                <h4>天天抽免单</h4>
+            </div>
+            <div class="entry-item">
+                <div class="entry-icon">🆕</div>
+                <h4>新人专享</h4>
+            </div>
+            <div class="entry-item">
+                <div class="entry-icon">🚚</div>
+                <h4>咖啡配送</h4>
+            </div>
+        </div>
+
+        <!-- 优惠卡片 -->
+        <div class="promo-wrap">
+            <div class="promo-card">
+                <h3>周周领券，享优惠</h3>
+                <p>每周会员专属优惠券，到店立减</p>
+                <div class="price">3.25元 × 3张</div>
+                <button class="btn">立即领取</button>
+            </div>
+            <div class="promo-card">
+                <h3>联名好物</h3>
+                <p>长安主题限定周边，线上同步发售</p>
+                <div class="price">立即购买</div>
+                <a href="cultural.html" class="btn">去看看</a>
+            </div>
+        </div>
+
+        <!-- 本店精选 -->
+        <section class="section">
+            <h2 class="section-title">本店精选</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/latte1.jpg" alt="长安拿铁" loading="lazy" decoding="async">
+                    </div>
+                    <div class="product-info">
+                        <h4>长安拿铁</h4>
+                        <div class="price">¥28</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/latte3.jpg" alt="桂花Dirty" loading="lazy" decoding="async">
+                    </div>
+                    <div class="product-info">
+                        <h4>桂花Dirty</h4>
+                        <div class="price">¥32</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/cupping2.jpg" alt="手冲耶加雪菲" loading="lazy" decoding="async">
+                    </div>
+                    <div class="product-info">
+                        <h4>手冲耶加雪菲</h4>
+                        <div class="price">¥36</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/dessert1.jpg" alt="草莓芝士" loading="lazy" decoding="async">
+                    </div>
+                    <div class="product-info">
+                        <h4>草莓芝士蛋糕</h4>
+                        <div class="price">¥26</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container footer-wrap">
+            <div class="footer-col">
+                <h4>长安里咖啡</h4>
+                <p>一杯咖啡，带走长安</p>
+                <p>扎根西安，深耕精品咖啡与城市文化</p>
+            </div>
+            <div class="footer-col">
+                <h4>快速导航</h4>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="menu.html">菜单</a></li>
+                    <li><a href="activity.html">活动</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>关于品牌</h4>
+                <ul>
+                    <li><a href="about.html">品牌故事</a></li>
+                    <li><a href="cultural.html">文创周边</a></li>
+                    <li><a href="contact.html">门店地址</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>联系我们</h4>
+                <p>营业时间：09:00 - 22:00</p>
+                <p>合作微信：changan_coffee</p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            © 2025 长安里咖啡 Chang'an Lane Coffee 版权所有
+        </div>
+    </footer>
+
+    <!-- 回到顶部 -->
+    <div class="back-top">↑</div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

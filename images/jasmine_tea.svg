@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="茉莉奶绿">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7F1E6"/>
+      <stop offset="1" stop-color="#EFE3D0"/>
+    </linearGradient>
+    <linearGradient id="tea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8EDC9"/>
+      <stop offset="1" stop-color="#CBD79B"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset=".18" stop-color="#ffffff" stop-opacity=".15"/>
+      <stop offset=".82" stop-color="#8D6E63" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".55"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#5D4037" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#5D4037" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="508" rx="150" ry="26" fill="url(#shadow)"/>
+
+  <!-- 玻璃杯 -->
+  <path d="M205 150 h190 a14 14 0 0 1 14 14 l-18 300 a26 26 0 0 1 -26 24 h-130 a26 26 0 0 1 -26 -24 l-18 -300 a14 14 0 0 1 14 -14 z"
+        fill="url(#glass)" stroke="#D9CBB6" stroke-width="3"/>
+  <!-- 奶茶 -->
+  <path d="M222 208 h156 l-15 256 a18 18 0 0 1 -18 16 h-90 a18 18 0 0 1 -18 -16 z" fill="url(#tea)"/>
+  <!-- 奶泡 -->
+  <path d="M226 208 h148 a10 10 0 0 1 0 20 h-148 a10 10 0 0 1 0 -20 z" fill="#FAF6EC" opacity=".95"/>
+  <!-- 冰块 -->
+  <g opacity=".45" fill="#ffffff">
+    <rect x="248" y="262" width="42" height="42" rx="9" transform="rotate(-12 269 283)"/>
+    <rect x="318" y="292" width="38" height="38" rx="8" transform="rotate(14 337 311)"/>
+    <rect x="262" y="352" width="36" height="36" rx="8" transform="rotate(8 280 370)"/>
+  </g>
+  <!-- 刻度高光 -->
+  <path d="M243 200 l-10 250" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity=".5"/>
+  <path d="M351 214 l9 232" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+
+  <!-- 茉莉花 -->
+  <g fill="#FFFDF6" stroke="#E4D9C4" stroke-width="2">
+    <g transform="translate(432 196)">
+      <ellipse cx="0" cy="-20" rx="11" ry="17"/>
+      <ellipse cx="19" cy="-6" rx="11" ry="17" transform="rotate(72 19 -6)"/>
+      <ellipse cx="12" cy="17" rx="11" ry="17" transform="rotate(144 12 17)"/>
+      <ellipse cx="-12" cy="17" rx="11" ry="17" transform="rotate(216 -12 17)"/>
+      <ellipse cx="-19" cy="-6" rx="11" ry="17" transform="rotate(288 -19 -6)"/>
+      <circle cx="0" cy="0" r="7" fill="#EBD38A" stroke="#D7A86E"/>
+    </g>
+    <g transform="translate(172 300) scale(.8)">
+      <ellipse cx="0" cy="-20" rx="11" ry="17"/>
+      <ellipse cx="19" cy="-6" rx="11" ry="17" transform="rotate(72 19 -6)"/>
+      <ellipse cx="12" cy="17" rx="11" ry="17" transform="rotate(144 12 17)"/>
+      <ellipse cx="-12" cy="17" rx="11" ry="17" transform="rotate(216 -12 17)"/>
+      <ellipse cx="-19" cy="-6" rx="11" ry="17" transform="rotate(288 -19 -6)"/>
+      <circle cx="0" cy="0" r="7" fill="#EBD38A" stroke="#D7A86E"/>
+    </g>
+  </g>
+
+  <!-- 叶子 -->
+  <g fill="#7E9A5A" opacity=".9">
+    <path d="M470 330 c40 -34 84 -22 96 -8 c-16 34 -66 44 -96 8 z"/>
+    <path d="M474 336 l74 -22" stroke="#5F7B41" stroke-width="3" fill="none"/>
+    <path d="M140 372 c-36 -26 -74 -14 -84 0 c14 30 58 36 84 0 z"/>
+  </g>
+</svg>

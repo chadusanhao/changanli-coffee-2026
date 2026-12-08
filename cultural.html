@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文创周边 - 长安里咖啡</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <div class="logo">☕ 长安里咖啡</div>
+            <ul class="nav-list">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="menu.html">菜单</a></li>
+                <li><a href="activity.html">活动</a></li>
+                <li><a href="cultural.html" class="active">文创周边</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+                <li class="cart-icon">🛒 <span class="cart-badge">0</span></li>
+            </ul>
+            <div class="hamburger">☰</div>
+        </div>
+    </header>
+
+    <div class="page-hero">
+        <div class="container">
+            <h1>文创周边</h1>
+            <p>长安城市限定 · 把西安带回家</p>
+        </div>
+    </div>
+
+    <main class="container section">
+        <!-- 分类筛选 -->
+        <div class="filter-tabs">
+            <div class="filter-tab active" data-cate="all">全部</div>
+            <div class="filter-tab" data-cate="cup">杯具</div>
+            <div class="filter-tab" data-cate="bag">包袋</div>
+            <div class="filter-tab" data-cate="stationery">文具</div>
+            <div class="filter-tab" data-cate="gift">礼盒</div>
+        </div>
+
+        <!-- 商品列表 -->
+        <div class="product-grid">
+            <!-- 杯具 -->
+            <div class="product-card goods-card" 
+                 data-category="cup"
+                 data-name="唐风仕女马克杯"
+                 data-price="68"
+                 data-desc="唐代仕女纹样，高温陶瓷，容量350ml，微波炉可用。"
+                 data-img="images/mug2.jpg"
+                 data-tags="城市限定,陶瓷,礼盒装">
+                <div class="product-img"><img src="images/mug2.jpg" alt="唐风仕女马克杯" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>唐风仕女马克杯</h4>
+                    <div class="price">¥68</div>
+                    <button class="btn btn-add-cart" style="margin-top:8px;padding:6px 14px;font-size:13px;">加入购物车</button>
+                </div>
+            </div>
+
+            <div class="product-card goods-card" 
+                 data-category="cup"
+                 data-name="兵马俑城市限定杯"
+                 data-price="88"
+                 data-desc="兵马俑浮雕设计，双层陶瓷隔热，西安旅游纪念首选。"
+                 data-img="images/mug3.jpg"
+                 data-tags="限量款,双层隔热">
+                <div class="product-img"><img src="images/mug3.jpg" alt="兵马俑城市限定杯" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>兵马俑城市限定杯</h4>
+                    <div class="price">¥88</div>
+                    <button class="btn btn-add-cart" style="margin-top:8px;padding:6px 14px;font-size:13px;">加入购物车</button>
+                </div>
+            </div>
+
+            <!-- 包袋 -->
+            <div class="product-card goods-card" 
+                 data-category="bag"
+                 data-name="长安纹样帆布袋"
+                 data-price="49"
+                 data-desc="厚磅帆布，长安城墙纹样印花，日常通勤百搭。"
+                 data-img="images/bag3.jpg"
+                 data-tags="热销,通勤必备">
+                <div class="product-img"><img src="images/bag3.jpg" alt="长安纹样帆布袋" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>长安纹样帆布袋</h4>
+                    <div class="price">¥49</div>
+                    <button class="btn btn-add-cart" style="margin-top:8px;padding:6px 14px;font-size:13px;">加入购物车</button>
+                </div>
+            </div>
+
+            <div class="product-card goods-card" 
+                 data-category="bag"
+                 data-name="城市限定托特包"
+                 data-price="128"
+                 data-desc="大容量托特版型，皮质提手，可装14寸电脑。"
+                 data-img="images/bag2.jpg"
+                 data-tags="限定款,大容量">
+                <div class="product-img"><img src="images/bag2.jpg" alt="城市限定托特包" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>城市限定托特包</h4>
+                    <div class="price">¥128</div>
+                    <button class="btn btn-add-cart" style="margin-top:8px;padding:6px 14px;font-size:13px;">加入购物车</button>
+                </div>
+            </div>
+
+            <!-- 文具 -->
+            <div class="product-card goods-card" 
+                 data-category="stationery"
+                 data-name="唐风贴纸套装"
+                 data-price="19"
+                 data-desc="8张入，唐风建筑与人物纹样，手账装饰必备。"
+                 data-img="images/sticker_sheet.svg"
+                 data-tags="平价好物">
+                <div class="product-img"><img src="images/sticker_sheet.svg" alt="唐风贴纸套装" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>唐风贴纸套装</h4>
+                    <div class="price">¥19</div>
+                    <button class="btn btn-add-cart" style="margin-top:8px;padding:6px 14px;font-size:13px;">加入购物车</button>
+                </div>
+            </div>
+
+            <div class="product-card goods-card" 
+                 data-category="stationery"
+                 data-name="长安冰箱贴"
+                 data-price="25"
+                 data-desc="钟楼/大雁塔/城墙三款可选，磁吸树脂材质。"
+                 data-img="images/magnet2.jpg"
+                 data-tags="伴手礼,纪念款">
+                <div class="product-img"><img src="images/magnet2.jpg" alt="长安冰箱贴" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>长安冰箱贴</h4>
+                    <div class="price">¥25</div>
+                    <button class="btn btn-add-cart" style="margin-top:8px;padding:6px 14px;font-size:13px;">加入购物车</button>
+                </div>
+            </div>
+
+            <div class="product-card goods-card" 
+                 data-category="stationery"
+                 data-name="古城墙手账本"
+                 data-price="36"
+                 data-desc="城墙纹理封面，裸脊装订可平铺，128张内页。"
+                 data-img="images/notebook.svg"
+                 data-tags="文具,书写">
+                <div class="product-img"><img src="images/notebook.svg" alt="古城墙手账本" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>古城墙手账本</h4>
+                    <div class="price">¥36</div>
+                    <button class="btn btn-add-cart" style="margin-top:8px;padding:6px 14px;font-size:13px;">加入购物车</button>
+                </div>
+            </div>
+
+            <!-- 礼盒 -->
+            <div class="product-card goods-card" 
+                 data-category="gift"
+                 data-name="挂耳咖啡礼盒"
+                 data-price="98"
+                 data-desc="6款产地挂耳组合装，附赠风味卡片，送礼佳品。"
+                 data-img="images/gift2.jpg"
+                 data-tags="礼盒装,伴手礼">
+                <div class="product-img"><img src="images/gift2.jpg" alt="挂耳咖啡礼盒" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>挂耳咖啡礼盒</h4>
+                    <div class="price">¥98</div>
+                    <button class="btn btn-add-cart" style="margin-top:8px;padding:6px 14px;font-size:13px;">加入购物车</button>
+                </div>
+            </div>
+
+            <div class="product-card goods-card" 
+                 data-category="gift"
+                 data-name="城市限定杯套礼盒"
+                 data-price="158"
+                 data-desc="马克杯+皮质杯套+挂耳咖啡组合，长安限定包装。"
+                 data-img="images/gift1.jpg"
+                 data-tags="限定礼盒,热销">
+                <div class="product-img"><img src="images/gift1.jpg" alt="城市限定杯套礼盒" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>城市限定杯套礼盒</h4>
+                    <div class="price">¥158</div>
+                    <button class="btn btn-add-cart" style="margin-top:8px;padding:6px 14px;font-size:13px;">加入购物车</button>
+                </div>
+            </div>
+
+            <div class="product-card goods-card" 
+                 data-category="gift"
+                 data-name="长安联名套装"
+                 data-price="228"
+                 data-desc="联名帆布袋+马克杯+挂耳礼盒全套，收藏级套装。"
+                 data-img="images/gift3.jpg"
+                 data-tags="联名款,限量">
+                <div class="product-img"><img src="images/gift3.jpg" alt="长安联名套装" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>长安联名套装</h4>
+                    <div class="price">¥228</div>
+                    <button class="btn btn-add-cart" style="margin-top:8px;padding:6px 14px;font-size:13px;">加入购物车</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 文创详情弹窗 -->
+    <div class="modal-mask" id="goods-modal">
+        <div class="modal-box">
+            <span class="modal-close">×</span>
+            <div class="goods-modal-img">
+                <img id="modal-goods-img" src="" alt="" loading="lazy" decoding="async">
+            </div>
+            <h3 id="modal-goods-name">商品名称</h3>
+            <div id="modal-goods-tags" class="goods-tags"></div>
+            <div class="goods-price" id="modal-goods-price">¥0</div>
+            <p id="modal-goods-desc" style="color:#5D4037;margin-bottom:20px;">商品描述</p>
+            <button class="btn btn-add-cart" style="width:100%;">加入购物车</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-wrap">
+            <div class="footer-col">
+                <h4>长安里咖啡</h4>
+                <p>一杯咖啡，带走长安</p>
+            </div>
+            <div class="footer-col">
+                <h4>快速导航</h4>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="menu.html">菜单</a></li>
+                    <li><a href="activity.html">活动</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>关于品牌</h4>
+                <ul>
+                    <li><a href="about.html">品牌故事</a></li>
+                    <li><a href="cultural.html">文创周边</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>联系我们</h4>
+                <p>营业时间：09:00 - 22:00</p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            © 2025 长安里咖啡 Chang'an Lane Coffee 版权所有
+        </div>
+    </footer>
+
+    <div class="back-top">↑</div>
+    <script src="js/main.js"></script>
+</body>
+</html>

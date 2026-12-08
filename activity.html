@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>活动 - 长安里咖啡</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <div class="logo">☕ 长安里咖啡</div>
+            <ul class="nav-list">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="menu.html">菜单</a></li>
+                <li><a href="activity.html" class="active">活动</a></li>
+                <li><a href="cultural.html">文创周边</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+                <li class="cart-icon">🛒 <span class="cart-badge">0</span></li>
+            </ul>
+            <div class="hamburger">☰</div>
+        </div>
+    </header>
+
+    <div class="page-hero">
+        <div class="container">
+            <h1>活动总览</h1>
+            <p>手冲体验 · 拉花工作坊 · 杯测品鉴 · 联名活动</p>
+        </div>
+    </div>
+
+    <main class="container section">
+        <div class="activity-grid">
+            <!-- 活动1 -->
+            <div class="activity-card">
+                <div class="activity-cover">
+                    <img src="images/activity_class.jpg" alt="手冲咖啡体验课" loading="lazy" decoding="async">
+                </div>
+                <div class="activity-content">
+                    <h3>手冲咖啡体验课</h3>
+                    <div class="activity-meta">
+                        <span>📅 每周六 14:00</span>
+                        <span>📍 钟楼旗舰店</span>
+                    </div>
+                    <p style="font-size:14px;color:#8D6E63;margin-bottom:12px;">
+                        零基础入门，学习手冲基础手法与风味辨识，限额8人/场
+                    </p>
+                    <span class="activity-status">报名中 · 剩余3席</span>
+                    <button class="btn btn-signup" data-name="手冲咖啡体验课" style="float:right;margin-top:-6px;">立即报名</button>
+                </div>
+            </div>
+
+            <!-- 活动2 -->
+            <div class="activity-card">
+                <div class="activity-cover">
+                    <img src="images/activity_latte.jpg" alt="咖啡拉花工作坊" loading="lazy" decoding="async">
+                </div>
+                <div class="activity-content">
+                    <h3>咖啡拉花工作坊</h3>
+                    <div class="activity-meta">
+                        <span>📅 每周日 10:00</span>
+                        <span>📍 大雁塔店</span>
+                    </div>
+                    <p style="font-size:14px;color:#8D6E63;margin-bottom:12px;">
+                        分初/进阶场次，从爱心到树叶图案系统教学
+                    </p>
+                    <span class="activity-status">报名中 · 剩余5席</span>
+                    <button class="btn btn-signup" data-name="咖啡拉花工作坊" style="float:right;margin-top:-6px;">立即报名</button>
+                </div>
+            </div>
+
+            <!-- 活动3 -->
+            <div class="activity-card">
+                <div class="activity-cover">
+                    <img src="images/cupping3.jpg" alt="杯测品鉴会" loading="lazy" decoding="async">
+                </div>
+                <div class="activity-content">
+                    <h3>月度杯测品鉴会</h3>
+                    <div class="activity-meta">
+                        <span>📅 每月最后一个周六</span>
+                        <span>📍 钟楼旗舰店</span>
+                    </div>
+                    <p style="font-size:14px;color:#8D6E63;margin-bottom:12px;">
+                        6支不同产区豆子横向对比，专业杯测师带领
+                    </p>
+                    <span class="activity-status">报名中 · 剩余2席</span>
+                    <button class="btn btn-signup" data-name="月度杯测品鉴会" style="float:right;margin-top:-6px;">立即报名</button>
+                </div>
+            </div>
+
+            <!-- 活动4 -->
+            <div class="activity-card">
+                <div class="activity-cover">
+                    <img src="images/xian2.jpg" alt="长安主题联名活动" loading="lazy" decoding="async">
+                </div>
+                <div class="activity-content">
+                    <h3>长安主题联名活动</h3>
+                    <div class="activity-meta">
+                        <span>📅 节日限定场次</span>
+                        <span>📍 三店同步</span>
+                    </div>
+                    <p style="font-size:14px;color:#8D6E63;margin-bottom:12px;">
+                        联合本地文创品牌，推出限定饮品与周边礼盒
+                    </p>
+                    <span class="activity-status">即将开启</span>
+                    <button class="btn btn-signup" data-name="长安主题联名活动" style="float:right;margin-top:-6px;">预约提醒</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 报名弹窗 -->
+    <div class="modal-mask" id="signup-modal">
+        <div class="modal-box">
+            <span class="modal-close">×</span>
+            <h3>活动在线报名</h3>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label>活动名称</label>
+                    <input type="text" id="activity-name" readonly>
+                </div>
+                <div class="form-group">
+                    <label>姓名 <span style="color:red;">*</span></label>
+                    <input type="text" id="name" placeholder="请输入您的姓名">
+                    <div class="form-tip" id="name-tip"></div>
+                </div>
+                <div class="form-group">
+                    <label>手机号 <span style="color:red;">*</span></label>
+                    <input type="tel" id="phone" placeholder="请输入11位手机号">
+                    <div class="form-tip" id="phone-tip"></div>
+                </div>
+                <div class="form-group">
+                    <label>参加场次</label>
+                    <select id="session">
+                        <option>本周六 14:00</option>
+                        <option>本周日 10:00</option>
+                        <option>下周六 14:00</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>报名人数 <span style="color:red;">*</span></label>
+                    <input type="number" id="people" value="1" min="1" max="4">
+                    <div class="form-tip" id="people-tip"></div>
+                </div>
+                <div class="form-group">
+                    <label>备注</label>
+                    <textarea rows="3" placeholder="如有特殊需求请备注"></textarea>
+                </div>
+                <button type="submit" class="btn" style="width:100%;">提交报名</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-wrap">
+            <div class="footer-col">
+                <h4>长安里咖啡</h4>
+                <p>一杯咖啡，带走长安</p>
+            </div>
+            <div class="footer-col">
+                <h4>快速导航</h4>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="menu.html">菜单</a></li>
+                    <li><a href="activity.html">活动</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>关于品牌</h4>
+                <ul>
+                    <li><a href="about.html">品牌故事</a></li>
+                    <li><a href="cultural.html">文创周边</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>联系我们</h4>
+                <p>营业时间：09:00 - 22:00</p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            © 2025 长安里咖啡 Chang'an Lane Coffee 版权所有
+        </div>
+    </footer>
+
+    <div class="back-top">↑</div>
+    <script src="js/main.js"></script>
+</body>
+</html>

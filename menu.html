@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>菜单 - 长安里咖啡</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <div class="logo">☕ 长安里咖啡</div>
+            <ul class="nav-list">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="menu.html" class="active">菜单</a></li>
+                <li><a href="activity.html">活动</a></li>
+                <li><a href="cultural.html">文创周边</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+                <li class="cart-icon">🛒 <span class="cart-badge">0</span></li>
+            </ul>
+            <div class="hamburger">☰</div>
+        </div>
+    </header>
+
+    <div class="page-hero">
+        <div class="container">
+            <h1>菜单</h1>
+            <p>精品咖啡 · 创意特调 · 茶饮 · 手工甜点</p>
+        </div>
+    </div>
+
+    <main class="container section">
+        <!-- 分类筛选 -->
+        <div class="filter-tabs">
+            <div class="filter-tab active" data-cate="all">全部</div>
+            <div class="filter-tab" data-cate="coffee">精品咖啡</div>
+            <div class="filter-tab" data-cate="special">创意特调</div>
+            <div class="filter-tab" data-cate="tea">茶饮</div>
+            <div class="filter-tab" data-cate="dessert">甜点</div>
+        </div>
+
+        <!-- 产品列表 -->
+        <div class="product-grid">
+            <!-- 精品咖啡 -->
+            <div class="product-card" data-category="coffee">
+                <div class="product-img"><img src="images/latte1.jpg" alt="长安拿铁" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>长安拿铁</h4>
+                    <p style="font-size:13px;color:#8D6E63;">意式浓缩 + 醇厚鲜奶</p>
+                    <div class="price">¥28</div>
+                </div>
+            </div>
+            <div class="product-card" data-category="coffee">
+                <div class="product-img"><img src="images/cupping1.jpg" alt="美式咖啡" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>经典美式</h4>
+                    <p style="font-size:13px;color:#8D6E63;">坚果巧克力风味</p>
+                    <div class="price">¥22</div>
+                </div>
+            </div>
+            <div class="product-card" data-category="coffee">
+                <div class="product-img"><img src="images/cupping2.jpg" alt="手冲耶加雪菲" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>手冲耶加雪菲</h4>
+                    <p style="font-size:13px;color:#8D6E63;">柑橘花香 明亮果酸</p>
+                    <div class="price">¥36</div>
+                </div>
+            </div>
+            <div class="product-card" data-category="coffee">
+                <div class="product-img"><img src="images/latte2.jpg" alt="卡布奇诺" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>卡布奇诺</h4>
+                    <p style="font-size:13px;color:#8D6E63;">绵密奶泡 醇厚口感</p>
+                    <div class="price">¥26</div>
+                </div>
+            </div>
+
+            <!-- 创意特调 -->
+            <div class="product-card" data-category="special">
+                <div class="product-img"><img src="images/latte3.jpg" alt="桂花Dirty" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>桂花Dirty</h4>
+                    <p style="font-size:13px;color:#8D6E63;">金秋桂花 冰博克奶</p>
+                    <div class="price">¥32</div>
+                </div>
+            </div>
+            <div class="product-card" data-category="special">
+                <div class="product-img"><img src="images/activity_latte.jpg" alt="城墙拿铁" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>城墙拿铁</h4>
+                    <p style="font-size:13px;color:#8D6E63;">焦香黑糖 奶油顶</p>
+                    <div class="price">¥30</div>
+                </div>
+            </div>
+            <div class="product-card" data-category="special">
+                <div class="product-img"><img src="images/mug3.jpg" alt="石榴冷萃" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>石榴冷萃</h4>
+                    <p style="font-size:13px;color:#8D6E63;">临潼石榴 冷萃咖啡</p>
+                    <div class="price">¥34</div>
+                </div>
+            </div>
+
+            <!-- 茶饮 -->
+            <div class="product-card" data-category="tea">
+                <div class="product-img"><img src="images/mug2.jpg" alt="桂花乌龙" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>桂花乌龙</h4>
+                    <p style="font-size:13px;color:#8D6E63;">金桂飘香 乌龙回甘</p>
+                    <div class="price">¥20</div>
+                </div>
+            </div>
+            <div class="product-card" data-category="tea">
+                <div class="product-img"><img src="images/jasmine_tea.svg" alt="茉莉奶绿" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>茉莉奶绿</h4>
+                    <p style="font-size:13px;color:#8D6E63;">茉莉绿茶 鲜牛乳</p>
+                    <div class="price">¥22</div>
+                </div>
+            </div>
+
+            <!-- 甜点 -->
+            <div class="product-card" data-category="dessert">
+                <div class="product-img"><img src="images/dessert1.jpg" alt="草莓芝士蛋糕" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>草莓芝士蛋糕</h4>
+                    <p style="font-size:13px;color:#8D6E63;">酸甜绵密 入口即化</p>
+                    <div class="price">¥26</div>
+                </div>
+            </div>
+            <div class="product-card" data-category="dessert">
+                <div class="product-img"><img src="images/dessert2.jpg" alt="原味巴斯克" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>原味巴斯克</h4>
+                    <p style="font-size:13px;color:#8D6E63;">焦香外皮 浓郁芝士</p>
+                    <div class="price">¥24</div>
+                </div>
+            </div>
+            <div class="product-card" data-category="dessert">
+                <div class="product-img"><img src="images/dessert3.jpg" alt="提拉米苏" loading="lazy" decoding="async"></div>
+                <div class="product-info">
+                    <h4>经典提拉米苏</h4>
+                    <p style="font-size:13px;color:#8D6E63;">意式经典 咖啡酒香</p>
+                    <div class="price">¥28</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-wrap">
+            <div class="footer-col">
+                <h4>长安里咖啡</h4>
+                <p>一杯咖啡，带走长安</p>
+            </div>
+            <div class="footer-col">
+                <h4>快速导航</h4>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="menu.html">菜单</a></li>
+                    <li><a href="activity.html">活动</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>关于品牌</h4>
+                <ul>
+                    <li><a href="about.html">品牌故事</a></li>
+                    <li><a href="cultural.html">文创周边</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>联系我们</h4>
+                <p>营业时间：09:00 - 22:00</p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            © 2025 长安里咖啡 Chang'an Lane Coffee 版权所有
+        </div>
+    </footer>
+
+    <div class="back-top">↑</div>
+    <script src="js/main.js"></script>
+</body>
+</html>
