@@ -1297,3 +1297,382 @@ footer {
         margin: 0;
     }
 }
+
+/* ==========================================================================
+   本轮新增：入场动效 / 卡片配色 / 手机端适配 / 常驻购物车 / 表单成功界面
+   ========================================================================== */
+
+/* ---------- 1. 入场动效 ---------- */
+@keyframes clFadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes clFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes clZoom {
+    from { opacity: 0; transform: scale(1.06); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.banner-slide.active img {
+    animation: clZoom 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.banner-text h2,
+.banner-text p,
+.banner-text .btn {
+    animation: clFadeUp 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+.banner-text h2 { animation-delay: 0.18s; }
+.banner-text p { animation-delay: 0.34s; }
+.banner-text .btn { animation-delay: 0.5s; }
+
+.section-title {
+    animation: clFade 0.8s ease both;
+}
+
+.quick-entry .entry-item {
+    animation: clFadeUp 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+.entry-item:nth-child(1) { animation-delay: 0.55s; }
+.entry-item:nth-child(2) { animation-delay: 0.65s; }
+.entry-item:nth-child(3) { animation-delay: 0.75s; }
+.entry-item:nth-child(4) { animation-delay: 0.85s; }
+
+.promo-card {
+    animation: clFadeUp 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+.promo-card:nth-child(1) { animation-delay: 0.9s; }
+.promo-card:nth-child(2) { animation-delay: 1s; }
+
+.product-grid .product-card {
+    animation: clFadeUp 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+.product-card:nth-child(1) { animation-delay: 0.1s; }
+.product-card:nth-child(2) { animation-delay: 0.18s; }
+.product-card:nth-child(3) { animation-delay: 0.26s; }
+.product-card:nth-child(4) { animation-delay: 0.34s; }
+.product-card:nth-child(5) { animation-delay: 0.42s; }
+.product-card:nth-child(6) { animation-delay: 0.5s; }
+.product-card:nth-child(n+7) { animation-delay: 0.56s; }
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
+/* ---------- 2. 卡片配色（贴合咖啡店暖调） ---------- */
+.entry-item {
+    background-color: #FBF4E8;
+    border: 1px solid #F1E3CE;
+}
+
+.entry-item:nth-child(1) { background-color: #FBF4E8; }
+.entry-item:nth-child(2) { background-color: #F6EAD8; }
+.entry-item:nth-child(3) { background-color: #FAF1E3; }
+.entry-item:nth-child(4) { background-color: #F7EDDF; }
+
+.product-card {
+    background-color: #FFFCF6;
+    border: 1px solid #F2E7D6;
+}
+
+.product-card:nth-child(2n) {
+    background-color: #FBF6EC;
+}
+
+.product-card:hover {
+    border-color: #E7D3B4;
+}
+
+.promo-card {
+    background: linear-gradient(135deg, #F8EAD3 0%, #EFDCC1 100%);
+    border: 1px solid #EAD9BE;
+}
+
+.promo-card h3 {
+    color: var(--brown-dark);
+}
+
+.promo-wrap .promo-card:nth-child(2) {
+    background: linear-gradient(135deg, #5D4037 0%, #3E2723 100%);
+    border-color: #4E342E;
+}
+
+.promo-wrap .promo-card:nth-child(2) h3,
+.promo-wrap .promo-card:nth-child(2) p {
+    color: #F7F1E6;
+}
+
+.promo-wrap .promo-card:nth-child(2) .price {
+    color: var(--caramel);
+}
+
+.activity-card {
+    background-color: #FFFCF6;
+    border: 1px solid #F2E7D6;
+}
+
+.team-card {
+    background-color: #FBF5EA;
+    border: 1px solid #F1E4D0;
+}
+
+.col-box {
+    background-color: #FDF9F2;
+    border: 1px solid #F1E4D1;
+}
+
+.store-item {
+    background-color: #FDFAF4;
+    border: 1px solid #F1E6D6;
+}
+
+/* ---------- 3. 手机端适配修正 ---------- */
+@media (max-width: 768px) {
+    .banner {
+        height: 420px;
+    }
+
+    .banner-text {
+        top: 42%;
+        width: 100%;
+        padding: 0 22px;
+    }
+
+    .banner-text h2 {
+        font-size: 25px;
+        line-height: 1.35;
+        margin-bottom: 8px;
+    }
+
+    .banner-text p {
+        font-size: 14px;
+        margin-bottom: 16px;
+    }
+
+    .banner-text .btn {
+        padding: 10px 26px;
+        font-size: 14px;
+    }
+
+    .banner-dots {
+        bottom: 52px;
+    }
+
+    .banner-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .page-hero {
+        padding: 44px 0;
+    }
+
+    .page-hero h1 {
+        font-size: 26px;
+    }
+
+    .section {
+        padding: 44px 0;
+    }
+
+    .section-title {
+        font-size: 22px;
+        margin-bottom: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+    .banner {
+        height: 380px;
+    }
+
+    .banner-text {
+        top: 40%;
+    }
+
+    .banner-text h2 {
+        font-size: 21px;
+    }
+
+    .banner-dots {
+        bottom: 48px;
+    }
+
+    .banner-text .btn {
+        padding: 9px 22px;
+    }
+}
+
+/* ---------- 4. 手机端常驻购物车 ---------- */
+.cart-fab {
+    position: fixed;
+    right: 16px;
+    bottom: 92px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--brown-main);
+    color: var(--white);
+    font-size: 22px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(62, 39, 35, 0.32);
+    z-index: 900;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.cart-fab:active {
+    transform: scale(0.94);
+    background-color: var(--brown-dark);
+}
+
+.cart-fab-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 10px;
+    background-color: #E53935;
+    color: #fff;
+    font-size: 12px;
+    line-height: 20px;
+    padding: 0 5px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.cart-fab-badge.is-empty {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .cart-fab {
+        display: flex;
+    }
+
+    .nav-wrap .cart-icon {
+        display: none;
+    }
+}
+
+/* ---------- 5. 优惠券按钮状态 ---------- */
+#coupon-btn.is-claimed {
+    background-color: #E8DCC8;
+    color: var(--brown-main);
+}
+
+/* ---------- 6. 表单成功界面 ---------- */
+.form-tip {
+    font-size: 12px;
+    color: #C62828;
+    margin-top: 6px;
+    min-height: 14px;
+}
+
+.form-success {
+    text-align: center;
+    padding: 8px 4px 4px;
+    animation: clFadeUp 0.5s ease both;
+}
+
+.form-success-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #D7A86E, #B98A52);
+    color: #fff;
+    font-size: 28px;
+    line-height: 56px;
+    box-shadow: 0 8px 20px rgba(183, 138, 82, 0.35);
+}
+
+.form-success h3 {
+    font-size: 20px;
+    color: var(--brown-dark);
+    margin-bottom: 8px;
+}
+
+.form-success-lead {
+    font-size: 14px;
+    color: var(--brown-light);
+    margin-bottom: 18px;
+    line-height: 1.7;
+}
+
+.form-success-rows {
+    text-align: left;
+    background-color: #FBF5EA;
+    border: 1px solid #F0E4D2;
+    border-radius: var(--radius);
+    padding: 6px 16px;
+    margin-bottom: 16px;
+}
+
+.form-success-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px dashed #E9DAC3;
+    font-size: 14px;
+}
+
+.form-success-row:last-child {
+    border-bottom: none;
+}
+
+.form-success-row span {
+    color: var(--brown-light);
+}
+
+.form-success-row b {
+    color: var(--brown-dark);
+    font-weight: 600;
+    text-align: right;
+    word-break: break-all;
+}
+
+.form-success-note {
+    font-size: 13px;
+    color: var(--brown-light);
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.form-success-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.form-success-actions .btn {
+    padding: 10px 22px;
+    font-size: 14px;
+}
+
+.form-success-actions .form-again {
+    background-color: #EFE3D0;
+    color: var(--brown-main);
+}

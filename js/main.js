@@ -213,21 +213,8 @@ function initForm() {
         }
     });
 
-    // 联系表单
-    const contactForm = document.querySelector('#contact-form');
-    if (contactForm) {
-        contactForm.addEventListener('submit', function (e) {
-            e.preventDefault();
-            const name = contactForm.querySelector('#cname').value.trim();
-            const phone = contactForm.querySelector('#cphone').value.trim();
-            if (!name || !phone) {
-                alert('请填写姓名和联系方式');
-                return;
-            }
-            alert('提交成功！我们会在1个工作日内与您联系。');
-            contactForm.reset();
-        });
-    }
+    // 联系表单（预约 / 会员申请）
+    initContactForm();
 }
 
 // 6. 回到顶部
@@ -284,6 +271,10 @@ function cartSum(items) {
 function renderCartBadge(items) {
     const total = cartQty(items);
     document.querySelectorAll('.cart-badge').forEach(badge => {
+        badge.textContent = total > 99 ? '99+' : total;
+        badge.classList.toggle('is-empty', total === 0);
+    });
+    document.querySelectorAll('.cart-fab-badge').forEach(badge => {
         badge.textContent = total > 99 ? '99+' : total;
         badge.classList.toggle('is-empty', total === 0);
     });
@@ -652,7 +643,9 @@ function bindNewcomer(scope) {
 
 function initCart() {
     resetSessionOnReload();
+    initCartFab();
     renderCartBadge(readCart());
+    initCoupon();
 
     document.querySelectorAll('.btn-add-cart').forEach(btn => {
         btn.addEventListener('click', function (e) {
@@ -689,4 +682,168 @@ function initCart() {
         closeCart();
         closeInfo();
     });
+}
+
+// 9. 会员状态与优惠券
+const MEMBER_KEY = 'changanli_member';
+const COUPON_KEY = 'changanli_coupon';
+
+function isMember() {
+    try { return !!localStorage.getItem(MEMBER_KEY); } catch (err) { return false; }
+}
+
+function setMember(info) {
+    try { localStorage.setItem(MEMBER_KEY, JSON.stringify(info)); } catch (err) { /* 忽略 */ }
+}
+
+function hasCoupon() {
+    try { return !!localStorage.getItem(COUPON_KEY); } catch (err) { return false; }
+}
+
+function setCoupon() {
+    try { localStorage.setItem(COUPON_KEY, JSON.stringify({ at: Date.now() })); } catch (err) { /* 忽略 */ }
+}
+
+function refreshCouponBtn() {
+    const btn = document.querySelector('#coupon-btn');
+    if (!btn) return;
+    btn.textContent = hasCoupon() ? '已领取' : '立即领取';
+    btn.classList.toggle('is-claimed', hasCoupon());
+}
+
+function openInfoShell(title) {
+    const els = ensureInfoModal();
+    els.title.textContent = title;
+    els.mask.classList.add('open');
+    document.documentElement.classList.add('overlay-open');
+    return els;
+}
+
+function initCoupon() {
+    const btn = document.querySelector('#coupon-btn');
+    if (!btn) return;
+    refreshCouponBtn();
+
+    btn.addEventListener('click', function () {
+        if (hasCoupon()) {
+            showToast('本周券已领取，可在会员卡包查看');
+            return;
+        }
+        if (!isMember()) {
+            const els = openInfoShell('会员专属');
+            els.content.innerHTML = '<p class="info-lead">「周周领券」是会员专属权益，需要先申请成为会员。</p>'
+                + '<div class="info-rows">'
+                + '<div class="info-row"><b>会员申请</b><span>填写姓名与手机号即可</span></div>'
+                + '<div class="info-row"><b>申请通过</b><span>立刻可领 3.25 元 × 3 张周券</span></div>'
+                + '</div>'
+                + '<p class="info-note">会员申请在「联系我们」页面提交，几秒就能完成。</p>'
+                + '<a class="btn info-cta" href="contact.html#contact-form">去申请会员</a>';
+            return;
+        }
+
+        setCoupon();
+        refreshCouponBtn();
+        const els = openInfoShell('领取成功');
+        els.content.innerHTML = '<p class="info-lead">3.25 元 × 3 张周券已存入你的卡包。</p>'
+            + '<div class="info-rows">'
+            + '<div class="info-row"><b>面额</b><span>3.25 元 / 张</span></div>'
+            + '<div class="info-row"><b>数量</b><span>3 张</span></div>'
+            + '<div class="info-row"><b>有效期</b><span>领取后 7 天内</span></div>'
+            + '</div>'
+            + '<p class="info-note">到店消费出示手机号即可抵扣，单笔限用一张。</p>'
+            + '<a class="btn info-cta" href="menu.html">去菜单看看</a>';
+        showToast('领取成功：3.25 元 × 3 张');
+    });
+}
+
+// 10. 手机端常驻购物车
+function initCartFab() {
+    if (document.querySelector('.cart-fab')) return;
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'cart-fab';
+    fab.setAttribute('aria-label', '打开购物车');
+    fab.innerHTML = '<span class="cart-fab-icon">🛒</span><span class="cart-fab-badge">0</span>';
+    document.body.appendChild(fab);
+    fab.addEventListener('click', function () {
+        openCart();
+    });
+}
+
+// 11. 联系表单：预约 / 会员申请成功界面
+function initContactForm() {
+    const form = document.querySelector('#contact-form');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = form.querySelector('#cname');
+        const phone = form.querySelector('#cphone');
+        const tip = form.querySelector('#cphone-tip');
+        const type = form.querySelector('#ctype');
+        const msg = form.querySelector('#cmsg');
+        const phoneReg = /^1[3-9]\d{9}$/;
+
+        if (!name.value.trim()) {
+            showToast('请填写姓名');
+            name.focus();
+            return;
+        }
+        if (!phoneReg.test(phone.value.trim())) {
+            if (tip) tip.textContent = '请输入 11 位有效手机号';
+            phone.focus();
+            return;
+        }
+        if (tip) tip.textContent = '';
+
+        const kind = type ? type.value : '到店预约';
+        const data = {
+            name: name.value.trim(),
+            phone: phone.value.trim().replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2'),
+            kind: kind,
+            msg: msg ? msg.value.trim() : ''
+        };
+
+        if (kind === '会员申请') setMember({ name: data.name, phone: data.phone, at: Date.now() });
+
+        showContactSuccess(form, data);
+    });
+}
+
+function showContactSuccess(form, data) {
+    const box = form.parentNode;
+    const isMemberApply = data.kind === '会员申请';
+
+    const card = document.createElement('div');
+    card.className = 'form-success';
+    card.innerHTML = '<div class="form-success-icon">✓</div>'
+        + '<h3>' + (isMemberApply ? '会员申请已提交' : '预约提交成功') + '</h3>'
+        + '<p class="form-success-lead">' + (isMemberApply
+            ? '你的会员权益已开通，现在可以回首页领取周券。'
+            : '我们已收到你的到店预约，1 个工作日内会电话与你确认。') + '</p>'
+        + '<div class="form-success-rows">'
+        + '<div class="form-success-row"><span>姓名</span><b>' + data.name + '</b></div>'
+        + '<div class="form-success-row"><span>联系方式</span><b>' + data.phone + '</b></div>'
+        + '<div class="form-success-row"><span>类型</span><b>' + data.kind + '</b></div>'
+        + (data.msg ? '<div class="form-success-row"><span>留言</span><b>' + data.msg + '</b></div>' : '')
+        + '</div>'
+        + '<p class="form-success-note">' + (isMemberApply
+            ? '会员卡与周券已绑定手机号，到店报号码即可使用。'
+            : '如需改期，请直接致电门店：029-8888 0001。') + '</p>'
+        + '<div class="form-success-actions">'
+        + '<a class="btn" href="index.html">返回首页</a>'
+        + '<button type="button" class="btn form-again">再提交一单</button>'
+        + '</div>';
+
+    form.style.display = 'none';
+    box.appendChild(card);
+
+    card.querySelector('.form-again').addEventListener('click', function () {
+        card.remove();
+        form.style.display = '';
+        form.reset();
+    });
+
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showToast(isMemberApply ? '会员申请成功' : '预约提交成功');
 }

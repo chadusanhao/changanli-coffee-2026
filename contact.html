@@ -65,18 +65,19 @@
             <!-- 预约/会员表单 -->
             <div class="col-box">
                 <h3 style="margin-bottom:20px;">预约 / 会员申请</h3>
-                <form id="contact-form">
+                <form id="contact-form" novalidate>
                     <div class="form-group">
                         <label>姓名 <span style="color:red;">*</span></label>
                         <input type="text" id="cname" placeholder="请输入您的姓名">
                     </div>
                     <div class="form-group">
                         <label>联系方式 <span style="color:red;">*</span></label>
-                        <input type="tel" id="cphone" placeholder="手机号/微信">
+                        <input type="tel" id="cphone" placeholder="11 位手机号">
+                        <p class="form-tip" id="cphone-tip"></p>
                     </div>
                     <div class="form-group">
                         <label>类型</label>
-                        <select>
+                        <select id="ctype">
                             <option>到店预约</option>
                             <option>会员申请</option>
                             <option>商务合作</option>
@@ -84,7 +85,7 @@
                     </div>
                     <div class="form-group">
                         <label>留言</label>
-                        <textarea rows="4" placeholder="请简单描述您的需求"></textarea>
+                        <textarea rows="4" id="cmsg" placeholder="请简单描述您的需求"></textarea>
                     </div>
                     <button type="submit" class="btn" style="width:100%;">提交</button>
                 </form>
