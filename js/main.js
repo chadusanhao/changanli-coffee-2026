@@ -248,17 +248,445 @@ function initBackTop() {
     });
 }
 
-// 7. 购物车角标
-function initCart() {
-    const addBtns = document.querySelectorAll('.btn-add-cart');
-    const badge = document.querySelector('.cart-badge');
-    let count = 0;
+// 7. 购物车：本地存储 + 抽屉面板
+const CART_KEY = 'changanli_cart';
 
-    addBtns.forEach(btn => {
+function readCart() {
+    try {
+        const raw = localStorage.getItem(CART_KEY);
+        const data = raw ? JSON.parse(raw) : null;
+        if (!data) return [];
+        if (Array.isArray(data.items)) {
+            return data.items.filter(item => item && item.name && item.qty > 0);
+        }
+        // 兼容旧格式（只存了数量）
+        if (typeof data.count === 'number' && data.count > 0) {
+            return [{ name: '已选商品', price: 0, qty: data.count }];
+        }
+    } catch (err) { /* 隐私模式下读取失败按空车处理 */ }
+    return [];
+}
+
+function writeCart(items) {
+    try { localStorage.setItem(CART_KEY, JSON.stringify({ items: items })); } catch (err) { /* 忽略 */ }
+    renderCartBadge(items);
+    renderCartPanel(items);
+}
+
+function cartQty(items) {
+    return items.reduce((sum, item) => sum + item.qty, 0);
+}
+
+function cartSum(items) {
+    return items.reduce((sum, item) => sum + item.qty * item.price, 0);
+}
+
+function renderCartBadge(items) {
+    const total = cartQty(items);
+    document.querySelectorAll('.cart-badge').forEach(badge => {
+        badge.textContent = total > 99 ? '99+' : total;
+        badge.classList.toggle('is-empty', total === 0);
+    });
+}
+
+function showToast(text) {
+    let toast = document.querySelector('.cart-toast');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.className = 'cart-toast';
+        document.body.appendChild(toast);
+    }
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove('show'), 1800);
+}
+
+function addToCart(name, price) {
+    const items = readCart();
+    const hit = items.find(item => item.name === name);
+    if (hit) {
+        hit.qty += 1;
+    } else {
+        items.push({ name: name, price: price, qty: 1 });
+    }
+    writeCart(items);
+    showToast('已加入购物车 · ' + name + (price ? ' ¥' + price : ''));
+}
+
+let cartEls = null;
+
+function ensureCartPanel() {
+    if (cartEls) return cartEls;
+
+    const mask = document.createElement('div');
+    mask.className = 'cart-mask';
+    mask.innerHTML = [
+        '<aside class="cart-panel" role="dialog" aria-modal="true" aria-label="购物车">',
+        '  <header class="cart-head">',
+        '    <h3>购物车</h3>',
+        '    <button type="button" class="cart-close" aria-label="关闭购物车">×</button>',
+        '  </header>',
+        '  <div class="cart-body"></div>',
+        '  <footer class="cart-foot">',
+        '    <div class="cart-sum">合计 <strong>¥0</strong></div>',
+        '    <div class="cart-btns">',
+        '      <button type="button" class="btn cart-clear">清空</button>',
+        '      <button type="button" class="btn cart-checkout">去结算</button>',
+        '    </div>',
+        '  </footer>',
+        '</aside>'
+    ].join('\n');
+    document.body.appendChild(mask);
+
+    const panel = mask.querySelector('.cart-panel');
+    cartEls = {
+        mask: mask,
+        panel: panel,
+        body: mask.querySelector('.cart-body'),
+        sum: mask.querySelector('.cart-sum strong'),
+        clear: mask.querySelector('.cart-clear'),
+        checkout: mask.querySelector('.cart-checkout'),
+        close: mask.querySelector('.cart-close')
+    };
+
+    mask.addEventListener('click', function (e) {
+        if (e.target === mask) closeCart();
+    });
+    mask.addEventListener('wheel', function (e) {
+        if (!e.target.closest('.cart-panel')) e.preventDefault();
+    }, { passive: false });
+    mask.addEventListener('touchmove', function (e) {
+        if (!e.target.closest('.cart-panel')) e.preventDefault();
+    }, { passive: false });
+    cartEls.close.addEventListener('click', closeCart);
+    cartEls.clear.addEventListener('click', function () {
+        writeCart([]);
+        showToast('购物车已清空');
+    });
+    cartEls.checkout.addEventListener('click', function () {
+        const items = readCart();
+        if (!items.length) { showToast('购物车还是空的'); return; }
+        showToast('演示站点：共 ' + cartQty(items) + ' 件，合计 ¥' + cartSum(items) + '（暂未接入支付）');
+    });
+    cartEls.body.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        const name = btn.closest('.cart-item').dataset.name;
+        const items = readCart();
+        const hit = items.find(item => item.name === name);
+        if (!hit) return;
+        const act = btn.dataset.act;
+        if (act === 'plus') hit.qty += 1;
+        if (act === 'minus') hit.qty -= 1;
+        if (act === 'del') hit.qty = 0;
+        writeCart(items.filter(item => item.qty > 0));
+    });
+
+    return cartEls;
+}
+
+function renderCartPanel(items) {
+    const els = ensureCartPanel();
+    const body = els.body;
+    body.innerHTML = '';
+
+    if (!items.length) {
+        const empty = document.createElement('div');
+        empty.className = 'cart-empty';
+        empty.innerHTML = '<span class="cart-empty-icon">🛒</span><p>购物车还是空的</p><a href="menu.html" class="btn">去逛逛菜单</a>';
+        body.appendChild(empty);
+        els.sum.textContent = '¥0';
+        return;
+    }
+
+    items.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.dataset.name = item.name;
+
+        const main = document.createElement('div');
+        main.className = 'cart-item-main';
+        const nm = document.createElement('span');
+        nm.className = 'cart-item-name';
+        nm.textContent = item.name;
+        const pr = document.createElement('span');
+        pr.className = 'cart-item-price';
+        pr.textContent = '¥' + item.price;
+        main.appendChild(nm);
+        main.appendChild(pr);
+
+        const side = document.createElement('div');
+        side.className = 'cart-item-side';
+        side.innerHTML = '<button type="button" class="qty-btn" data-act="minus" aria-label="减少">−</button>'
+            + '<span class="qty-num">' + item.qty + '</span>'
+            + '<button type="button" class="qty-btn" data-act="plus" aria-label="增加">+</button>'
+            + '<button type="button" class="cart-del" data-act="del">删除</button>';
+
+        row.appendChild(main);
+        row.appendChild(side);
+        body.appendChild(row);
+    });
+
+    els.sum.textContent = '¥' + cartSum(items);
+}
+
+function openCart() {
+    const els = ensureCartPanel();
+    renderCartPanel(readCart());
+    els.mask.classList.add('open');
+    document.documentElement.classList.add('overlay-open');
+}
+
+function closeCart() {
+    if (!cartEls) return;
+    cartEls.mask.classList.remove('open');
+    document.documentElement.classList.remove('overlay-open');
+}
+
+// 8. 快捷入口弹层：会员权益 / 天天抽免单 / 新人专享 / 咖啡配送
+const INFO_CONTENT = {
+    member: {
+        title: '会员权益',
+        html: '<p class="info-lead">加入长安里会员，把每一杯都喝得更值。</p>'
+            + '<div class="info-rows">'
+            + '<div class="info-row"><b>里人卡</b><span>免费注册 · 消费 1 元积 1 分</span></div>'
+            + '<div class="info-row"><b>长安卡</b><span>累计 500 分升卡 · 生日双倍积分</span></div>'
+            + '<div class="info-row"><b>城主卡</b><span>累计 2000 分 · 新品优先试饮</span></div>'
+            + '<div class="info-row"><b>专属券</b><span>每月 3.25 元 × 3 张，周周可领</span></div>'
+            + '<div class="info-row"><b>活动优先</b><span>手冲课、杯测会提前 24 小时报名</span></div>'
+            + '</div>'
+            + '<p class="info-note">到店报手机号即可积分，无需实体卡。</p>'
+            + '<a class="btn info-cta" href="contact.html#contact-form">立即注册会员</a>'
+    },
+    lottery: {
+        title: '天天抽免单',
+        html: '<p class="info-lead">每天一次机会，抽中当场免单（单杯，30 元以内）。</p>'
+            + '<div class="lottery-stage" id="lottery-stage">🎁</div>'
+            + '<button type="button" class="btn info-cta" id="lottery-btn">开始抽奖</button>'
+            + '<p class="info-note" id="lottery-tip">每天 00:00 重置，一位会员一日一次。</p>'
+    },
+    newcomer: {
+        title: '新人专享',
+        html: '<p class="info-lead">首次到店 / 首单线上，专享三重礼。</p>'
+            + '<div class="info-rows">'
+            + '<div class="info-row"><b>首单立减</b><span>任意饮品立减 5 元</span></div>'
+            + '<div class="info-row"><b>券包</b><span>3.25 元 × 3 张，7 天内有效</span></div>'
+            + '<div class="info-row"><b>赠品</b><span>长安纹样杯套一个（送完即止）</span></div>'
+            + '</div>'
+            + '<button type="button" class="btn info-cta" id="newcomer-btn">立即领取</button>'
+            + '<p class="info-note" id="newcomer-tip">领取后到店出示手机号核销。</p>'
+    },
+    delivery: {
+        title: '咖啡配送',
+        html: '<p class="info-lead">三店 3 公里内配送，现磨现送。</p>'
+            + '<div class="info-rows">'
+            + '<div class="info-row"><b>起送</b><span>满 20 元起送</span></div>'
+            + '<div class="info-row"><b>配送费</b><span>3 公里内 5 元，满 50 元免配送</span></div>'
+            + '<div class="info-row"><b>时长</b><span>下单后约 25–35 分钟送达</span></div>'
+            + '<div class="info-row"><b>范围</b><span>钟楼 / 大雁塔 / 大学城 各店周边</span></div>'
+            + '</div>'
+            + '<p class="info-note">配送请直接致电门店：029-8888 0001 / 0002 / 0003。</p>'
+            + '<a class="btn info-cta" href="contact.html">查看门店电话</a>'
+    }
+};
+
+let infoEls = null;
+
+function ensureInfoModal() {
+    if (infoEls) return infoEls;
+    const mask = document.createElement('div');
+    mask.className = 'info-mask';
+    mask.innerHTML = [
+        '<section class="info-box" role="dialog" aria-modal="true">',
+        '  <button type="button" class="info-close" aria-label="关闭">×</button>',
+        '  <h3 class="info-title"></h3>',
+        '  <div class="info-content"></div>',
+        '</section>'
+    ].join('\n');
+    document.body.appendChild(mask);
+    infoEls = {
+        mask: mask,
+        title: mask.querySelector('.info-title'),
+        content: mask.querySelector('.info-content'),
+        close: mask.querySelector('.info-close')
+    };
+    mask.addEventListener('click', function (e) {
+        if (e.target === mask) closeInfo();
+    });
+    mask.addEventListener('wheel', function (e) {
+        if (!e.target.closest('.info-box')) e.preventDefault();
+    }, { passive: false });
+    mask.addEventListener('touchmove', function (e) {
+        if (!e.target.closest('.info-box')) e.preventDefault();
+    }, { passive: false });
+    infoEls.close.addEventListener('click', closeInfo);
+    return infoEls;
+}
+
+function closeInfo() {
+    if (!infoEls) return;
+    infoEls.mask.classList.remove('open');
+    document.documentElement.classList.remove('overlay-open');
+}
+
+function openInfo(key) {
+    const data = INFO_CONTENT[key];
+    if (!data) return;
+    const els = ensureInfoModal();
+    els.title.textContent = data.title;
+    els.content.innerHTML = data.html;
+    els.mask.classList.add('open');
+    document.documentElement.classList.add('overlay-open');
+
+    if (key === 'lottery') bindLottery(els.content);
+    if (key === 'newcomer') bindNewcomer(els.content);
+}
+
+// 会话级标记：站内跳转保留状态，刷新 / 重新打开网页时重置
+const SESSION_KEYS = ['changanli_lottery_session', 'changanli_newcomer_session'];
+let sessionResetDone = false;
+
+function isPageReload() {
+    try {
+        const entries = performance.getEntriesByType('navigation');
+        if (entries && entries.length) return entries[0].type === 'reload';
+        if (performance.navigation) return performance.navigation.type === 1;
+    } catch (err) { /* 忽略 */ }
+    return false;
+}
+
+// 页面加载时调用一次：如果是刷新，清掉上一轮留下的会话标记
+function resetSessionOnReload() {
+    if (sessionResetDone) return;
+    sessionResetDone = true;
+    if (!isPageReload()) return;
+    try {
+        SESSION_KEYS.forEach(key => sessionStorage.removeItem(key));
+    } catch (err) { /* 忽略 */ }
+}
+
+function readSessionFlag(key) {
+    try { return sessionStorage.getItem(key) === '1'; } catch (err) { return false; }
+}
+
+function writeSessionFlag(key) {
+    try { sessionStorage.setItem(key, '1'); } catch (err) { /* 忽略 */ }
+}
+
+// 按本地时区生成日期键（YYYY-MM-DD），保证 0 点翻篇而不是 UTC 8 点
+function todayKey() {
+    const d = new Date();
+    const pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+
+function bindLottery(scope) {
+    const btn = scope.querySelector('#lottery-btn');
+    const stage = scope.querySelector('#lottery-stage');
+    const tip = scope.querySelector('#lottery-tip');
+    const LOTTERY_KEY = 'changanli_lottery_session';
+
+    // 正式规则：localStorage 按自然日记录（0 点翻篇）
+    // 演示规则：界面交互按页面会话放行，刷新网页即可再抽一次
+    let todayRecord = null;
+    try { todayRecord = localStorage.getItem('changanli_lottery'); } catch (err) { /* 忽略 */ }
+    if (todayRecord && todayRecord !== todayKey()) {
+        try { localStorage.removeItem('changanli_lottery'); } catch (err) { /* 忽略 */ }
+    }
+
+    if (readSessionFlag(LOTTERY_KEY)) {
+        btn.disabled = true;
+        btn.textContent = '今日已抽过';
+        tip.textContent = '明天再来，每天 00:00 重置。';
+    }
+
+    const prizes = ['免单券 🎉', '买一赠一 ☕', '9 折券 🎫', '长安冰箱贴 🧲', '谢谢参与 😅'];
+    const weights = [1, 2, 3, 2, 2];
+
+    btn.addEventListener('click', function () {
+        if (btn.disabled) return;
+        btn.disabled = true;
+        btn.textContent = '抽取中…';
+        let ticks = 0;
+        const timer = setInterval(function () {
+            stage.textContent = prizes[Math.floor(Math.random() * prizes.length)];
+            if (++ticks > 12) {
+                clearInterval(timer);
+                const pool = [];
+                prizes.forEach(function (p, i) { for (let k = 0; k < weights[i]; k++) pool.push(p); });
+                const win = pool[Math.floor(Math.random() * pool.length)];
+                stage.textContent = win;
+                btn.textContent = win === '谢谢参与 😅' ? '再试一次' : '抽到了！';
+                tip.textContent = win === '谢谢参与 😅'
+                    ? '差一点！明天还有一次机会。'
+                    : '凭此结果到店找店员核销，今日有效。';
+                writeSessionFlag(LOTTERY_KEY);
+                try { localStorage.setItem('changanli_lottery', todayKey()); } catch (err) { /* 忽略 */ }
+                showToast('抽奖结果：' + win);
+            }
+        }, 70);
+    });
+}
+
+function bindNewcomer(scope) {
+    const btn = scope.querySelector('#newcomer-btn');
+    const tip = scope.querySelector('#newcomer-tip');
+    const NEWCOMER_KEY = 'changanli_newcomer_session';
+
+    if (readSessionFlag(NEWCOMER_KEY)) {
+        btn.disabled = true;
+        btn.textContent = '已领取';
+        tip.textContent = '新人礼包已发放，到店出示手机号即可使用。';
+    }
+
+    btn.addEventListener('click', function () {
+        if (btn.disabled) return;
+        writeSessionFlag(NEWCOMER_KEY);
+        btn.disabled = true;
+        btn.textContent = '已领取';
+        tip.textContent = '已存入你的账户，7 天内到店消费有效。';
+        showToast('新人礼包领取成功');
+    });
+}
+
+function initCart() {
+    resetSessionOnReload();
+    renderCartBadge(readCart());
+
+    document.querySelectorAll('.btn-add-cart').forEach(btn => {
         btn.addEventListener('click', function (e) {
+            e.preventDefault();
             e.stopPropagation();
-            count++;
-            if (badge) badge.textContent = count;
+            const card = btn.closest('.goods-card');
+            const name = btn.dataset.name || (card && card.dataset.name) || '商品';
+            const price = parseFloat(btn.dataset.price || (card && card.dataset.price)) || 0;
+            addToCart(name, price);
         });
+    });
+
+    document.querySelectorAll('.cart-icon').forEach(icon => {
+        icon.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            openCart();
+        });
+    });
+
+    // 快捷入口
+    document.querySelectorAll('[data-modal]').forEach(el => {
+        el.addEventListener('click', function () { openInfo(el.dataset.modal); });
+        el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openInfo(el.dataset.modal);
+            }
+        });
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        closeCart();
+        closeInfo();
     });
 }
