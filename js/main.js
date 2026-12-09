@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
     initForm();
     initBackTop();
     initCart();
+    initContactForm();
 });
 
 // 1. 移动端汉堡菜单
@@ -213,8 +214,7 @@ function initForm() {
         }
     });
 
-    // 联系表单（预约 / 会员申请）
-    initContactForm();
+    // 联系表单（预约 / 会员申请）由 DOMContentLoaded 统一初始化
 }
 
 // 6. 回到顶部
@@ -756,7 +756,9 @@ function initCoupon() {
     });
 }
 
-// 10. 手机端常驻购物车
+// 10. 手机端常驻购物车（可拖动，松手吸附到较近一侧）
+const FAB_MARGIN = 16;
+
 function initCartFab() {
     if (document.querySelector('.cart-fab')) return;
     const fab = document.createElement('button');
@@ -765,8 +767,84 @@ function initCartFab() {
     fab.setAttribute('aria-label', '打开购物车');
     fab.innerHTML = '<span class="cart-fab-icon">🛒</span><span class="cart-fab-badge">0</span>';
     document.body.appendChild(fab);
-    fab.addEventListener('click', function () {
+
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let startY = 0;
+    let originLeft = 0;
+    let originTop = 0;
+
+    function clamp(value, min, max) {
+        return Math.max(min, Math.min(max, value));
+    }
+
+    function moveTo(clientX, clientY) {
+        const w = fab.offsetWidth;
+        const h = fab.offsetHeight;
+        const left = clamp(clientX - startX + originLeft, FAB_MARGIN, window.innerWidth - w - FAB_MARGIN);
+        const top = clamp(clientY - startY + originTop, 76, window.innerHeight - h - FAB_MARGIN);
+        fab.style.left = left + 'px';
+        fab.style.top = top + 'px';
+        fab.style.right = 'auto';
+        fab.style.bottom = 'auto';
+    }
+
+    fab.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        const rect = fab.getBoundingClientRect();
+        dragging = true;
+        moved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        originLeft = rect.left;
+        originTop = rect.top;
+        fab.classList.add('dragging');
+        if (fab.setPointerCapture) {
+            try { fab.setPointerCapture(e.pointerId); } catch (err) { /* 忽略 */ }
+        }
+    });
+
+    fab.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        if (Math.abs(e.clientX - startX) + Math.abs(e.clientY - startY) > 4) moved = true;
+        moveTo(e.clientX, e.clientY);
+    });
+
+    function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        fab.classList.remove('dragging');
+        if (!moved) return;
+
+        const rect = fab.getBoundingClientRect();
+        const goLeft = rect.left + rect.width / 2 < window.innerWidth / 2;
+        const targetLeft = goLeft ? FAB_MARGIN : window.innerWidth - rect.width - FAB_MARGIN;
+
+        fab.style.transition = 'left 0.28s cubic-bezier(0.22, 0.61, 0.36, 1)';
+        fab.style.left = targetLeft + 'px';
+        setTimeout(function () { fab.style.transition = ''; }, 320);
+    }
+
+    fab.addEventListener('pointerup', endDrag);
+    fab.addEventListener('pointercancel', endDrag);
+
+    fab.addEventListener('click', function (e) {
+        if (moved) {
+            e.preventDefault();
+            e.stopPropagation();
+            moved = false;
+            return;
+        }
         openCart();
+    });
+
+    window.addEventListener('resize', function () {
+        if (!fab.style.left) return;
+        const rect = fab.getBoundingClientRect();
+        const maxTop = window.innerHeight - rect.height - FAB_MARGIN;
+        fab.style.left = clamp(rect.left, FAB_MARGIN, window.innerWidth - rect.width - FAB_MARGIN) + 'px';
+        fab.style.top = clamp(rect.top, 76, maxTop) + 'px';
     });
 }
 
@@ -782,7 +860,7 @@ function initContactForm() {
         const tip = form.querySelector('#cphone-tip');
         const type = form.querySelector('#ctype');
         const msg = form.querySelector('#cmsg');
-        const phoneReg = /^1[3-9]\d{9}$/;
+        const phoneReg = /^1\d{10}$/;
 
         if (!name.value.trim()) {
             showToast('请填写姓名');
@@ -790,7 +868,7 @@ function initContactForm() {
             return;
         }
         if (!phoneReg.test(phone.value.trim())) {
-            if (tip) tip.textContent = '请输入 11 位有效手机号';
+            if (tip) tip.textContent = '请输入 1 开头的 11 位手机号';
             phone.focus();
             return;
         }

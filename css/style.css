@@ -1444,11 +1444,11 @@ footer {
 /* ---------- 3. 手机端适配修正 ---------- */
 @media (max-width: 768px) {
     .banner {
-        height: 420px;
+        height: 360px;
     }
 
     .banner-text {
-        top: 42%;
+        top: 40%;
         width: 100%;
         padding: 0 22px;
     }
@@ -1470,7 +1470,7 @@ footer {
     }
 
     .banner-dots {
-        bottom: 52px;
+        bottom: 48px;
     }
 
     .banner-btn {
@@ -1499,11 +1499,11 @@ footer {
 
 @media (max-width: 480px) {
     .banner {
-        height: 380px;
+        height: 320px;
     }
 
     .banner-text {
-        top: 40%;
+        top: 38%;
     }
 
     .banner-text h2 {
@@ -1511,7 +1511,7 @@ footer {
     }
 
     .banner-dots {
-        bottom: 48px;
+        bottom: 46px;
     }
 
     .banner-text .btn {
@@ -1537,7 +1537,15 @@ footer {
     box-shadow: 0 10px 24px rgba(62, 39, 35, 0.32);
     z-index: 900;
     cursor: pointer;
+    touch-action: none;
     transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.cart-fab.dragging {
+    transition: none;
+    transform: scale(1.06);
+    background-color: var(--brown-dark);
+    cursor: grabbing;
 }
 
 .cart-fab:active {
